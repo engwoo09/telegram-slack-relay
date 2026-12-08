@@ -35,12 +35,12 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: state.json
-          key: relay-state-${{ github.run_id }}
-          restore-keys: relay-state-
+          key: relay-state-single-v1-${{ github.run_id }}
+          restore-keys: relay-state-single-v1-
 
       - name: Relay
         env:
-          TG_CHANNELS: ${{ secrets.TG_CHANNELS }}
+          TG_CHANNELS: ${{ secrets.TG_RELAY_ONE_CHANNEL }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           REWIND: ${{ inputs.rewind || '0' }}
         run: python relay.py --state state.json --rewind "$REWIND"
@@ -50,7 +50,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: state.json
-          key: relay-state-${{ github.run_id }}
+          key: relay-state-single-v1-${{ github.run_id }}
 
       # Scheduled workflows in public repos are auto-disabled after 60 days without activity.
       # Calling enable on every run could re-register the schedule, so only do it once a day.
